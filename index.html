@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <link rel="icon" href="data:," />
+    <title>حكايتي — استوديو القصص</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="حكايتي، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">ح</span>
+          <span>حكايتي</span>
+        </a>
+        <span class="topbar-note">استوديو قصصك</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">من فكرة صغيرة إلى حكاية جاهزة</p>
+        <h1>اصنع محتوى عربيًا يلامس القلوب.</h1>
+        <p class="intro-copy">
+          اكتب فكرتك، وسيجهّز لك المساعد حكاية أصلية ومشاهد مناسبة ليوتيوب وإنستغرام.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="إنشاء حكاية">
+        <form id="story-form" class="form-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">إنشاء جديد</p>
+              <h2>ما حكايتك اليوم؟</h2>
+            </div>
+            <span class="step-badge">01</span>
+          </div>
+
+          <label class="field-label" for="idea">الفكرة أو العبرة</label>
+          <textarea
+            id="idea"
+            name="idea"
+            rows="3"
+            maxlength="500"
+            placeholder="مثال: الأمل بعد الفشل، ومتى نطلب المساعدة"
+            required
+          ></textarea>
+
+          <div class="field-grid">
+            <div>
+              <label class="field-label" for="audience">الجمهور</label>
+              <select id="audience" name="audience">
+                <option>العائلة والجمهور العام</option>
+                <option>الأطفال من 6 إلى 12 سنة</option>
+                <option>المراهقون</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="length">مدة الحكاية</label>
+              <select id="length" name="length">
+                <option value="حوالي 60 ثانية">قصيرة — نحو دقيقة</option>
+                <option value="حوالي 2 إلى 3 دقائق">متوسطة — 2 إلى 3 دقائق</option>
+                <option value="حوالي 5 دقائق">طويلة — نحو 5 دقائق</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label" for="api-key">مفتاح Gemini API</label>
+          <input
+            id="api-key"
+            name="api-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="ألصق مفتاحك هنا"
+            required
+          />
+          <p class="field-hint">
+            يُستخدم المفتاح من متصفحك للاتصال بـ Google Gemini ولا يحفظه التطبيق.
+            لا تضعه في موقع عام أو تشاركه مع أحد.
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">الحصول على مفتاح</a>
+          </p>
+
+          <details class="advanced">
+            <summary>إعداد متقدم: اسم النموذج</summary>
+            <label class="field-label" for="model">نموذج Gemini</label>
+            <input id="model" name="model" value="gemini-2.5-flash" spellcheck="false" />
+            <p class="field-hint">إذا لم يعمل النموذج، أدخل اسم نموذج متاح في حسابك.</p>
+          </details>
+
+          <button id="generate" class="primary-button" type="submit">
+            <span class="button-label">أنشئ الحكاية</span>
+            <span class="button-arrow" aria-hidden="true">←</span>
+          </button>
+          <p class="privacy-note">
+            بإرسال الطلب، ستُرسل فكرتك إلى Google Gemini لإنشاء المحتوى. النسخة الحالية
+            تُنشئ النصوص وأوصاف المشاهد فقط، ولا تنشئ ملفات فيديو أو صور أو صوت.
+          </p>
+          <p id="error" class="error-message" role="alert" hidden></p>
+        </form>
+
+        <section class="result-card" aria-live="polite" aria-labelledby="result-title">
+          <div class="card-heading result-heading">
+            <div>
+              <p class="eyebrow">مساحة العمل</p>
+              <h2 id="result-title">ستظهر حكايتك هنا</h2>
+            </div>
+            <button id="copy" class="secondary-button" type="button" disabled>نسخ النص</button>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <p>أدخل فكرتك ومفتاحك، ثم اضغط «أنشئ الحكاية».</p>
+            <p class="empty-subtitle">ستحصل على نص عربي، مشاهد مرئية، ونسخة قصيرة للريلز والشورتس.</p>
+          </div>
+          <pre id="result" class="result-text" hidden></pre>
+        </section>
+      </section>
+
+      <footer>
+        <span>حكايتي — بداية بسيطة لصناعة حكاياتك</span>
+        <span>كل المحتوى يحتاج مراجعتك قبل النشر.</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
